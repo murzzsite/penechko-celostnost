@@ -94,3 +94,4 @@ input,select,textarea{width:100%;min-width:0;font:400 1rem var(--t);padding:13px
 .nums{grid-template-columns:1fr}.qs{columns:1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(min-width:861px){html:not(.on-js) .pin{align-items:start}html:not(.on-js) .visual{position:sticky;top:110px}}
