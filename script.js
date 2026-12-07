@@ -6,10 +6,22 @@ const TG_LINK = 'https://t.me/Penechko_doctor';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = v => Math.min(1, Math.max(0, v));
 
-  const hero = $('#heroStack');
-  const set = p => { $$('.disc', hero).forEach(d => d.style.setProperty('--p', p)); hero.style.setProperty('--ax', p); };
-  if (reduce) set(1); else setTimeout(() => set(1), 600);
-  $('#shake').addEventListener('click', () => { set(0); setTimeout(() => set(1), reduce ? 0 : 900); });
+  // круг в первом экране: части ставятся по нажатию, кнопка собирает или рассыпает
+  const hero = $('#heroStack'), shake = $('#shake'), pieces = $$('.disc', hero);
+  const done = () => pieces.every(d => d.style.getPropertyValue('--p') === '1');
+  const check = () => {
+    const all = done();
+    hero.style.setProperty('--ax', all ? 1 : 0);
+    hero.classList.toggle('whole', all);
+    shake.textContent = all ? 'Рассыпать и собрать самой' : 'Собрать круг';
+  };
+  const put = (d, v) => { d.style.setProperty('--p', v); check(); };
+  pieces.forEach(d => d.addEventListener('click', () => put(d, 1)));
+  shake.addEventListener('click', () => {
+    if (done()) pieces.forEach(d => put(d, 0));
+    else pieces.slice().reverse().forEach((d, k) => setTimeout(() => put(d, 1), reduce ? 0 : k * 160));
+  });
+  if (reduce) pieces.forEach(d => put(d, 1));
 
   const sc = $('#steps'), st = $('#sceneStack');
   if (!reduce && innerHeight > 560) {
@@ -19,6 +31,7 @@ const TG_LINK = 'https://t.me/Penechko_doctor';
       const r = sc.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
       const i = Math.min(3, Math.floor(p * 4));
       steps.forEach((s, k) => s.classList.toggle('on', k === i));
+      if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) sc.dataset.i = i; else delete sc.dataset.i;
       discs.forEach((d, k) => {
         d.style.setProperty('--p', clamp((p * 4 - k) * 1.8));
         d.classList.toggle('lit', k <= i); d.classList.toggle('now', k === i && p < .97);
