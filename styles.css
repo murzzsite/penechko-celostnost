@@ -39,9 +39,9 @@ section{padding-block:clamp(64px,9vw,128px)}
 .disc{position:absolute;width:49.3%;height:49.3%;display:flex;align-items:center;justify-content:center;background:var(--c);border:3px solid var(--ink);color:#fff;cursor:pointer;transform:translate(calc((1 - var(--p,0))*var(--dx)),calc((1 - var(--p,0))*var(--dy))) rotate(calc((1 - var(--p,0))*var(--r)));transition:transform .8s cubic-bezier(.3,1.45,.4,1),opacity .4s}
 .disc span{font:400 clamp(.85rem,1.5vw,1.3rem) var(--d)}
 .d0{--c:var(--soul);color:var(--ink);left:0;top:0;border-radius:100% 0 0 0;--dx:-14%;--dy:-12%;--r:-24deg}
-.d1{--c:var(--mind);right:0;top:0;border-radius:0 100% 0 0;--dx:16%;--dy:-6%;--r:19deg}
+.d1{--c:var(--mind);left:0;bottom:0;border-radius:0 0 0 100%;--dx:-17%;--dy:9%;--r:22deg}
 .d2{--c:var(--emo);color:var(--ink);right:0;bottom:0;border-radius:0 0 100% 0;--dx:10%;--dy:15%;--r:-17deg}
-.d3{--c:var(--body);left:0;bottom:0;border-radius:0 0 0 100%;--dx:-17%;--dy:9%;--r:22deg}
+.d3{--c:var(--body);right:0;top:0;border-radius:0 100% 0 0;--dx:16%;--dy:-6%;--r:19deg}
 .stack.whole{animation:spin 1.2s cubic-bezier(.3,1.3,.4,1)}
 @keyframes spin{to{rotate:360deg}}
 
