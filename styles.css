@@ -32,7 +32,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 .hero>div{min-width:0}
 .hero .lead{margin:28px 0 32px;max-width:54ch}
 .acts{display:flex;flex-wrap:wrap;gap:16px}
-.figure{text-align:center}
+.figure{text-align:center}.hero .stack{max-width:100%}
 .shake{position:relative;z-index:7;margin-top:56px;background:#fff;border:2.5px solid var(--ink);border-radius:40px;color:var(--ink);font:700 .95rem var(--t);cursor:pointer;padding:11px 22px}
 
 /* круг из четырёх частей: целое */
